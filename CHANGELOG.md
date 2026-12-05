@@ -57,6 +57,26 @@ every generated repository, whose own release notes are its changelog.
   every file the template ships: the document a link opens is the release the
   stubs run, and the standards' Cut Release now refuses to drop a document a
   release published, so a link keeps resolving when `v1` moves.
+- **The Source Code seed names the folders a project makes**: `src/`,
+  `tests/`, `packages/`, `benchmarks/` and `examples/`, what each holds and
+  when to make it, and that `validate-repository.py` looks for code in `src/`
+  and `packages/` only. The Architecture Overview, Threat Model and
+  Performance Benchmarks seeds point there, not at a folder's README.
+- **The Fit My Project Into This Scaffold prompt makes only the folders a
+  project uses**, under those names and each with a README that logs its
+  files, rather than fitting the project into folders already there.
+- **`assets/README.md` names a folder for every kind of file**, the four most
+  projects make first among them, with the guidance their READMEs held
+  _(new repositories only)_. `.github/markdown.md` says the Markdown Kit makes
+  `assets/`, and each folder it draws into, whenever one is missing.
+
+### Removed
+
+- **`src/`, `tests/`, `packages/`, `benchmarks/` and `examples/`**, and
+  `branding/`, `diagrams/`, `html/` and `screenshots/` in `assets/`, with the
+  README in each _(new repositories only)_. A new repository deletes no folder
+  it will not use: it makes each when its first file arrives. A sync leaves a
+  repository's own copies where they are.
 
 ## [1.5.0] - 2026-12-03
 

@@ -28,11 +28,13 @@ type: index
 ## 💡 What It Is
 
 A **golden path**: the paved, supported route to a new repository. Generate
-from it and you start with a structure already decided (`src/`, `tests/`,
-`packages/`, `benchmarks/`, `examples/`, `assets/` and `docs/`), community
-health files already written, and continuous integration already wired.
+from it and you start with community health files already written, continuous
+integration already wired, and no folder to delete: only `assets/` and `docs/`
+ship, and every other folder is made when its first file arrives, under the
+name the [Source Code](docs/templates/technical/Source-Code.md) seed keeps for
+it.
 
-The structure is **copied**, so it is yours from the first commit. The
+What it ships is **copied**, so it is yours from the first commit. The
 standards arrive **by link**, from
 [`tannergolden/standards`](https://github.com/tannergolden/standards), so a fix
 there reaches every repository at once. It decides no language: no build
@@ -55,9 +57,10 @@ system, no package manager, no toolchain.
 3. **Do the steps only a person can do**, signing and the admin token among
    them:
    [🙋 What You Do By Hand](https://github.com/tannergolden/standards/blob/v1/docs/introduction/What-You-Do-By-Hand.md).
-4. **Fit your project in** with the
+4. **Lay your project out** with the
    [Fit My Project Into This Scaffold](docs/Prompts.md#fit-my-project-into-this-scaffold)
-   prompt, and give the `ci` job your commands, as below.
+   prompt, which makes only the folders it uses, and give the `ci` job your
+   commands, as below.
 5. **Replace this README** with
    [`docs/templates/Project-README.md`](docs/templates/Project-README.md),
    leaving out its masthead and footer: the kit draws those.
@@ -77,7 +80,7 @@ none resolves rather than reporting a check that checked nothing. It starts on
 which checks the files a new repository already has. Add your project's own
 commands beside the template's once there is code, and keep the validator: once
 `src/` or `packages/` hold code, it also fails a project with no tests of its
-own.
+own. It looks for code in those two folders only.
 
 ```yaml
 jobs:
@@ -95,10 +98,14 @@ so have `make lint` run the validator too.
 
 ### 🧭 This Layout, Or Your Own
 
-Use this layout, and fit your project into it. Keep a layout of your own only
-when the tree means something: dotfiles that mirror where they install, a
-notes vault, or a tool that finds files by where they are. Either way the
-checks, the community health files and the development container still apply.
+No folder for code ships, so a project never deletes one it will not use. Make
+each folder when its first file arrives, under the name the
+[Source Code](docs/templates/technical/Source-Code.md) seed keeps for it
+(`src/`, `tests/`, `packages/`, `benchmarks/` or `examples/`), and give it a
+`README.md` that logs its files. Keep a layout of your own only when the tree
+means something: dotfiles that mirror where they install, a notes vault, or a
+tool that finds files by where they are. Either way the checks, the community
+health files and the development container still apply.
 
 ### 🔄 Staying Current
 
@@ -186,27 +193,22 @@ generated repository runs on:
 
 <!-- AUTO-INDEX:BEGIN dir=. style=log -->
 
-| Entry                                              | Purpose                                                                                                                                |
-| :------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| [`.devcontainer/`](.devcontainer/README.md)        | The language-neutral development container this repository ships, and how to give it the toolchain your project needs.                 |
-| [`.github/`](.github/)                             | Community health files, forms, CODEOWNERS, Dependabot, actions, scripts and workflows - logged below                                   |
-| [`assets/`](assets/README.md)                      | Where this project keeps what presents it: four folders to start, a name ready for every other kind, and the rules every file follows. |
-| [`benchmarks/`](benchmarks/README.md)              | The benchmark suites and recorded results that defend the performance budgets of this project.                                         |
-| [`docs/`](docs/README.md)                          | Where this project keeps its own documents, and where the engineering standards it follows actually live.                              |
-| [`examples/`](examples/README.md)                  | Runnable examples that show how to use this project, one per task, built and checked with the code they show.                          |
-| [`packages/`](packages/README.md)                  | Workspace packages, one folder each, for when a second consumer needs shared code.                                                     |
-| [`src/`](src/README.md)                            | The application source, split into three layers whose dependencies point inward.                                                       |
-| [`tests/`](tests/README.md)                        | The test suites, from isolated units to whole user journeys, and how CI comes to run them.                                             |
-| [`.editorconfig`](.editorconfig)                   | Editor defaults every editor honours: UTF-8, LF, a final newline, and indentation per language                                         |
-| [`.env.example`](.env.example)                     | Environment variable template for this project.                                                                                        |
-| [`.git-blame-ignore-revs`](.git-blame-ignore-revs) | Commits that changed only formatting, which `git blame` should look through.                                                           |
-| [`.gitattributes`](.gitattributes)                 | Git attributes - line endings, diffs, and what counts as binary                                                                        |
-| [`.gitignore`](.gitignore)                         | &#x1F5C4;&#xFE0F; Universal Ignore Patterns                                                                                            |
-| [`.markdownlint.json`](.markdownlint.json)         | Repository-wide markdownlint rules. Discovered by mechanism, which is why this lives at the root.                                      |
-| [`AGENTS.md`](AGENTS.md)                           | How AI coding agents work in this repository: the universal rules first, then its own.                                                 |
-| [`CHANGELOG.md`](CHANGELOG.md)                     | What changed in each release of this template, newest first, so an owner can see what a Template Sync will bring before running it.    |
-| [`LICENSE`](LICENSE)                               | MIT License                                                                                                                            |
-| [`README.md`](README.md)                           | This file.                                                                                                                             |
+| Entry                                              | Purpose                                                                                                                                             |
+| :------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`.devcontainer/`](.devcontainer/README.md)        | The language-neutral development container this repository ships, and how to give it the toolchain your project needs.                              |
+| [`.github/`](.github/)                             | Community health files, forms, CODEOWNERS, Dependabot, actions, scripts and workflows - logged below                                                |
+| [`assets/`](assets/README.md)                      | Where this project keeps what presents it: a name ready for each kind, a folder made when its first file arrives, and the rules every file follows. |
+| [`docs/`](docs/README.md)                          | Where this project keeps its own documents, and where the engineering standards it follows actually live.                                           |
+| [`.editorconfig`](.editorconfig)                   | Editor defaults every editor honours: UTF-8, LF, a final newline, and indentation per language                                                      |
+| [`.env.example`](.env.example)                     | Environment variable template for this project.                                                                                                     |
+| [`.git-blame-ignore-revs`](.git-blame-ignore-revs) | Commits that changed only formatting, which `git blame` should look through.                                                                        |
+| [`.gitattributes`](.gitattributes)                 | Git attributes - line endings, diffs, and what counts as binary                                                                                     |
+| [`.gitignore`](.gitignore)                         | &#x1F5C4;&#xFE0F; Universal Ignore Patterns                                                                                                         |
+| [`.markdownlint.json`](.markdownlint.json)         | Repository-wide markdownlint rules. Discovered by mechanism, which is why this lives at the root.                                                   |
+| [`AGENTS.md`](AGENTS.md)                           | How AI coding agents work in this repository: the universal rules first, then its own.                                                              |
+| [`CHANGELOG.md`](CHANGELOG.md)                     | What changed in each release of this template, newest first, so an owner can see what a Template Sync will bring before running it.                 |
+| [`LICENSE`](LICENSE)                               | MIT License                                                                                                                                         |
+| [`README.md`](README.md)                           | This file.                                                                                                                                          |
 
 <!-- AUTO-INDEX:END -->
 

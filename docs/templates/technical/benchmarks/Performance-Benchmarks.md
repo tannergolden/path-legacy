@@ -48,7 +48,7 @@ Performance is a feature with a budget. This document records **what we measure,
 4. **Compare**: a change that worsens a budgeted metric needs either a fix or an [ADR](../../../adrs/README.md) accepting the new budget.
 
 > [!IMPORTANT]
-> Wire the suite into the Makefile (e.g., `make bench`) and keep scenario scripts in this directory so results are reproducible by any contributor - numbers without a committed script are anecdotes.
+> Wire the suite into the Makefile (e.g., `make bench`) and keep the scenario scripts in a `benchmarks/` folder at the root, beside the results they produce and each opening with a comment naming the critical path it measures and the budget it defends, so results are reproducible by any contributor - numbers without a committed script are anecdotes.
 
 ---
 

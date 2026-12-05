@@ -65,13 +65,13 @@ Every person and system that acts on this one, and every action each can take. U
 
 ## 🧱 3. Building Blocks
 
-The source is laid out in three layers whose dependencies point inward, as `src/README.md` describes and the [Source Code](Source-Code.md) standard sets the rules for.
+The source is laid out in three layers whose dependencies point inward, in the folders and under the rules the [Source Code](Source-Code.md) standard sets.
 
-| Layer              | Folder        | Holds in this system                                               |
-| :----------------- | :------------ | :----------------------------------------------------------------- |
-| **Domain**         | `src/domain/` | `[The entities and business rules: REPLACE_ME]`                    |
-| **Application**    | `src/app/`    | `[The entry points and use cases: REPLACE_ME]`                     |
-| **Infrastructure** | `src/infra/`  | `[The adapters: the database repository, the client for: service]` |
+| Layer              | Folder          | Holds in this system                                               |
+| :----------------- | :-------------- | :----------------------------------------------------------------- |
+| **Domain**         | `[src/domain/]` | `[The entities and business rules: REPLACE_ME]`                    |
+| **Application**    | `[src/app/]`    | `[The entry points and use cases: REPLACE_ME]`                     |
+| **Infrastructure** | `[src/infra/]`  | `[The adapters: the database repository, the client for: service]` |
 
 The containers are the parts that run or store data on their own. Each is built from components in those layers.
 

@@ -42,6 +42,11 @@ The kit owns what sits between its `<!-- markdown:... -->` markers in
 `.github/markdown.lock.json`. Never edit those by hand: change the settings
 and the next run redraws them. Every word outside the markers is yours.
 
+**No folder needs making for it.** Each run makes `assets/`, and the folder of
+each part it draws there, whenever one is missing. A repository that lays
+itself out without `assets/` still gets its drawings, and one that deletes the
+folder gets them back on the next run.
+
 ---
 
 ## 🎨 Change The Theme

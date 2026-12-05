@@ -36,6 +36,24 @@ This directory houses the foundational code of the project. It is structured to 
 
 ---
 
+## 🗂️ The Project's Folders
+
+The golden path ships no folder for code, so a project makes only the ones it uses, each when its first file arrives, and gives each a `README.md` that logs its files. These are the names to make them under, so every repository on the standards reads the same way:
+
+| Folder        | Holds                                                                                                                     | Make it when                                                                                                       |
+| :------------ | :------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------- |
+| `src/`        | The application source, in the three layers above                                                                         | The first code is written                                                                                          |
+| `tests/`      | The project's own tests: `unit/`, `integration/` and `e2e/`, one folder for each layer of the test pyramid                | The first test is written                                                                                          |
+| `packages/`   | Shared libraries, one folder each, with its own manifest                                                                  | A second consumer needs shared code, as [Packages & Workspaces](Packages-&-Workspaces.md) sets out                 |
+| `benchmarks/` | Pinned benchmark scripts, beside the results they produce                                                                 | A critical path has a budget to defend, as [Performance Benchmarks](benchmarks/Performance-Benchmarks.md) sets out |
+| `examples/`   | Runnable examples, one file or folder per task, built by the commands the `ci` job in `.github/workflows/checks.yml` runs | The project has callers to show how to use it                                                                      |
+
+`assets/` and `docs/` ship already, and each one's README names the folders it grows. Where the language or a tool fixes a layout of its own, such as Go's `cmd/` and `internal/` or the `app/` a framework expects, follow it, and record the choice in this document.
+
+`.github/scripts/validate-repository.py` looks for code in `src/` and `packages/`: once either holds any, it fails until the project has a test of its own, in `tests/` or beside the code under a test name. Code kept under another name is not checked.
+
+---
+
 ## 🧱 Layering Rules
 
 Dependencies must point inward - the domain never imports from delivery or infrastructure:

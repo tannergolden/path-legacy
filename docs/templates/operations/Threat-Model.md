@@ -162,7 +162,7 @@ These run in every repository built from this template, through the workflow stu
 | ID     | Mitigation                                                      | Answers        | Enforced in                                                 | Status                                           |
 | :----- | :-------------------------------------------------------------- | :------------- | :---------------------------------------------------------- | :----------------------------------------------- |
 | **M1** | `[Rate limits and lockout on sign-in]`                          | `[T1, T5]`     | `[CI check \| Repository setting \| Code: path \| Process]` | `[In place \| Planned: #issue \| Accepted risk]` |
-| **M2** | `[Authorization checked on every request, not only at sign-in]` | `[T6]`         | `[Code: src/app/REPLACE_ME]`                                | `[REPLACE_ME]`                                   |
+| **M2** | `[Authorization checked on every request, not only at sign-in]` | `[T6]`         | `[Code: REPLACE_ME]`                                        | `[REPLACE_ME]`                                   |
 | **M3** | `[REPLACE_ME]`                                                  | `[REPLACE_ME]` | `[REPLACE_ME]`                                              | `[REPLACE_ME]`                                   |
 
 ---
