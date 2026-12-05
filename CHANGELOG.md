@@ -31,6 +31,13 @@ every generated repository, whose own release notes are its changelog.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-05
+
+> [!NOTE]
+> **This release follows `tannergolden/standards` v1.20.0**, released just
+> before it, whose initialisation knows this template by its seeds and its
+> Template Sync list now that the template ships no `src/`.
+
 ### Added
 
 - **A Tests section in `AGENTS.md`**, kept current by 🔄 Template Sync: a
@@ -387,6 +394,7 @@ history up to
 where `v1.3.0` was cut, is the record.
 
 [Unreleased]: https://github.com/tannergolden/path/compare/v1...Development
+[1.6.0]: https://github.com/tannergolden/path/releases/tag/v1.6.0
 [1.5.0]: https://github.com/tannergolden/path/releases/tag/v1.5.0
 [1.4.1]: https://github.com/tannergolden/path/releases/tag/v1.4.1
 [1.4.0]: https://github.com/tannergolden/path/releases/tag/v1.4.0
